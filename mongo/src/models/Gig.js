@@ -10,4 +10,4 @@ const gigSchema = new mongoose.Schema({
     seller:{type: mongoose.Schema.Types.ObjectId, ref: "Seller", required: true},
 }, { timestamps: true })
 
-module.exports = mongoose.model("Gig", gigSchema);s
+module.exports = mongoose.model("Gig", gigSchema);
