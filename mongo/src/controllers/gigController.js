@@ -43,6 +43,9 @@ exports.createGig = async (req, res) => {
     });
     return res.status(201).json(gig);
   } catch (error) {
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+    return res.status(400).json({ message: "Invalid gig data", error: error.message });
+    }
     return res.status(500).json({ message: "Server error", error: error.message });
   }
 };
@@ -80,6 +83,10 @@ exports.deleteGig = async (req,res) => {
     }
     return res.status(200).json({ message: "Gig deleted successfully" });
   } catch (error) {
+    if (error.name === 'CastError') 
+    {
+      return res.status(400).json({ message: "Invalid Gig ID format" });
+    }
     return res.status(500).json({ message: "Server error", error: error.message });
   }
 };
