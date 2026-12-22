@@ -46,3 +46,28 @@ exports.createGig = async (req, res) => {
     return res.status(500).json({ message: "Server error", error: error.message });
   }
 };
+
+exports.updateGig = async (req,res) => {
+  try{
+    const { title, description, category, estimatedPrice, deliveryDays, image } = req.body;
+    const gig = await Gig.findByIdAndUpdate(req.params.id, {
+      title,
+      description,
+      category,
+      estimatedPrice,
+      deliveryDays,
+      image
+    }, { new: true });
+    if(!gig) {
+      return res.status(404).json({ message: "Gig not found" });
+    }
+    return res.status(200).json(gig);         
+  }
+  catch (error) {
+    if (error.name === 'CastError') 
+    {
+      return res.status(400).json({ message: "Invalid Gig ID format" });
+    }
+    return res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
