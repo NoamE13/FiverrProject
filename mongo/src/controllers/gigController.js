@@ -28,3 +28,21 @@ exports.getGigById = async (req, res) =>
     return res.status(500).json({ message: "Server error", error: error.message });
   }
 };
+
+exports.createGig = async (req, res) => {
+  try {
+    const { title, description, category, estimatedPrice, deliveryDays, image, seller } = req.body;
+    const gig = await Gig.create({
+      title,
+      description,
+      category,
+      estimatedPrice,
+      deliveryDays,
+      image,
+      seller
+    });
+    return res.status(201).json(gig);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
