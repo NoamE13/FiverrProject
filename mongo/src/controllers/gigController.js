@@ -71,3 +71,15 @@ exports.updateGig = async (req,res) => {
     return res.status(500).json({ message: "Server error", error: error.message });
   }
 };
+
+exports.deleteGig = async (req,res) => {
+  try{
+    const gig = await Gig.findByIdAndDelete(req.params.id);
+    if(!gig) {
+      return res.status(404).json({ message: "Gig not found" });
+    }
+    return res.status(200).json({ message: "Gig deleted successfully" });
+  } catch (error) {
+    return res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
