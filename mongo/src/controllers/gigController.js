@@ -60,14 +60,14 @@ exports.updateGig = async (req,res) => {
       estimatedPrice,
       deliveryDays,
       image
-    }, { new: true });
+    }, { new: true, runValidators: true });
     if(!gig) {
       return res.status(404).json({ message: "Gig not found" });
     }
     return res.status(200).json(gig);         
   }
   catch (error) {
-    if (error.name === 'CastError') 
+    if (error.name === 'CastError' || error.name === 'ValidationError')
     {
       return res.status(400).json({ message: "Invalid Gig ID format" });
     }
