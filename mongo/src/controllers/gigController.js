@@ -2,8 +2,28 @@ const Gig = require('../models/Gig');
 
 exports.getAllGigs = async (req, res) => {
   try {
-        const gigs = await Gig.find().populate('seller');
-        return res.status(200).json(gigs);
+        const { search, category, minPrice, maxPrice, maxDeliveryDays, page, limit } = req.query;
+        const filter = {};
+        if (search) {
+            filter.title = { $regex: search, $options: 'i' };
+        }
+        if (category) {
+            filter.category = category;
+        }
+        if (minPrice || maxPrice) {
+            filter.estimatedPrice = {};
+            if (minPrice) filter.estimatedPrice.$gte = Number(minPrice);
+            if (maxPrice) filter.estimatedPrice.$lte = Number(maxPrice);
+        }
+        if (maxDeliveryDays) {
+            filter.deliveryDays = { $lte: Number(maxDeliveryDays) };
+        }
+        const pageNumber = Math.max(1, parseInt(page) || 1);
+        const limitNumber = Math.max(1, parseInt(limit) || 10);
+        const skip = (pageNumber - 1) * limitNumber;
+        const gigs = await Gig.find(filter).populate('seller').skip(skip).limit(limitNumber);
+        const totalGigs = await Gig.countDocuments(filter);
+        return res.status(200).json({ gigs, totalGigs });
   } catch (error) {
     return res.status(500).json({ message: "Server error", error: error.message });}
 };
